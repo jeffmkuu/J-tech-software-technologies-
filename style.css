@@ -54,12 +54,23 @@ ul{list-style:none}
 .btn-whatsapp{background:#25d366;color:#05220f;box-shadow:0 8px 24px rgba(37,211,102,.3)}
 .btn-whatsapp:hover{transform:translateY(-3px)}
 
-/* Hero */
+/* =========================================================
+   Hero  (text on the LEFT side, image clearly visible)
+   ========================================================= */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;background:radial-gradient(circle at 70% 20%,#0d2a5c,#050b18 65%)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,24,.55),rgba(5,11,24,.95))}
-.hero-content{position:relative;text-align:center;max-width:900px}
-.hero-logo{margin:0 auto 18px;filter:drop-shadow(0 0 22px rgba(34,184,240,.6));animation:float 4s ease-in-out infinite}
+
+/* Image is now fully visible (opacity 1). Darkness comes from the overlay only. */
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:none}
+
+/* Dark on the left (behind the text), light on the right (image shows through) */
+.hero-overlay{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(5,11,24,.92) 0%,rgba(5,11,24,.72) 40%,rgba(5,11,24,.18) 100%),
+  linear-gradient(180deg,rgba(5,11,24,.35) 0%,rgba(5,11,24,0) 30%,rgba(5,11,24,.6) 100%)}
+
+/* Text block: aligned to the left edge of the page container */
+.hero-content{position:relative;text-align:left;max-width:none}
+.hero-content > *{max-width:700px}
+.hero-logo{margin:0 0 18px;filter:drop-shadow(0 0 22px rgba(34,184,240,.6));animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .eyebrow{color:var(--cyan);font-weight:600;letter-spacing:3px;font-size:.8rem;text-transform:uppercase;margin-bottom:12px}
 .hero h1{font-size:clamp(2.1rem,6vw,4.1rem);font-weight:800;margin-bottom:14px}
@@ -67,11 +78,27 @@ ul{list-style:none}
 .cursor{color:var(--cyan);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-sub{font-size:1.2rem;font-style:italic;color:#fff;margin-bottom:10px}
-.hero-text{color:var(--muted);max-width:680px;margin:0 auto 30px}
-.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-text{color:#c3d0ea;max-width:620px;margin:0 0 30px}
+.hero-buttons{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap}
 .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--muted);border-radius:20px}
 .scroll-hint span{position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--cyan);animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+/* ---------------------------------------------------------
+   WANT THE TEXT ON THE RIGHT INSTEAD?
+   Delete or comment out the "Hero" rules for .hero-overlay,
+   .hero-content, .hero-logo, .hero-text and .hero-buttons above,
+   then use these instead:
+
+   .hero-overlay{position:absolute;inset:0;background:
+     linear-gradient(270deg,rgba(5,11,24,.92) 0%,rgba(5,11,24,.72) 40%,rgba(5,11,24,.18) 100%),
+     linear-gradient(180deg,rgba(5,11,24,.35) 0%,rgba(5,11,24,0) 30%,rgba(5,11,24,.6) 100%)}
+   .hero-content{position:relative;text-align:right;max-width:none}
+   .hero-content > *{max-width:700px;margin-left:auto}
+   .hero-logo{margin:0 0 18px auto}
+   .hero-text{margin:0 0 30px auto}
+   .hero-buttons{justify-content:flex-end}
+   --------------------------------------------------------- */
 
 /* Sections */
 .section{padding:100px 0}
@@ -196,6 +223,8 @@ img.img-failed{visibility:hidden}
   .nav-toggle.open span:nth-child(1){transform:translateY(12.5px) rotate(45deg)}
   .nav-toggle.open span:nth-child(2){opacity:0}
   .nav-toggle.open span:nth-child(3){transform:translateY(-12.5px) rotate(-45deg)}
+  /* On tablets/phones the image is covered evenly so text stays readable */
+  .hero-overlay{background:linear-gradient(180deg,rgba(5,11,24,.7),rgba(5,11,24,.88))}
 }
 @media(max-width:560px){
   .section{padding:72px 0}
